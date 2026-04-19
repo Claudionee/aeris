@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AerisCloud - Infraestructura con Autoridad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --card-bg: rgba(15, 15, 15, 0.96);
+            --accent-autumn: #d97706;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .noise::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Insight%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .bg-forest {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(8, 8, 8, 0.75), rgba(8, 8, 8, 0.95)), 
+                              url('https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&q=80&w=2000'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .glass-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(217, 119, 6, 0.15);
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .glass-container::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.4), transparent);
+        }
+
+        .ai-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(217, 119, 6, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ai-card:focus-within {
+            border-color: rgba(217, 119, 6, 0.4);
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.05);
+        }
+
+        @media print {
+            .no-print, .noise::before { display: none !important; }
+            body { background: white; color: black; padding: 0; }
+            .glass-container { background: white; border: 1px solid #eee; box-shadow: none; backdrop-filter: none; border-radius: 0; }
+            .bg-forest { display: none; }
+            .text-zinc-400, .text-zinc-500 { color: #444 !important; }
+            .text-white { color: black !important; }
+            .bg-amber-600 { background-color: #d97706 !important; -webkit-print-color-adjust: exact; }
+            .cloud-logo { filter: grayscale(1) brightness(0); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 lg:p-16 noise">
+
+    <div class="bg-forest"></div>
+
+    <!-- Acciones -->
+    <div class="max-w-4xl mx-auto mb-8 flex justify-between items-center no-print">
+        <div class="mono text-[9px] uppercase tracking-[0.4em] text-zinc-500">
+            System Protocol v3.0 // Authority Verified
+        </div>
+        <button onclick="window.print()" class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-600 hover:text-amber-400 transition flex items-center gap-2">
+            <span>↓</span> Exportar PDF de Autoridad
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto glass-container rounded-3xl overflow-hidden mb-12">
+        
+        <!-- Header Principal -->
+        <header class="p-12 md:p-20 text-center relative">
+            <h1 class="text-6xl md:text-7xl font-light tracking-tighter text-white mb-6 serif italic">
+                Aeris<span class="font-bold not-italic">Cloud</span>
+            </h1>
+            <div class="flex flex-col items-center gap-5">
+                <div class="h-px w-24 bg-gradient-to-r from-transparent via-amber-600/50 to-transparent"></div>
+                <p class="text-amber-600 text-xs md:text-sm font-bold tracking-[0.6em] uppercase">Infraestructura con Autoridad</p>
+            </div>
+        </header>
+
+        <!-- El Manifiesto -->
+        <section class="px-12 md:px-24 pb-12 text-center">
+            <h2 class="text-3xl md:text-4xl text-white mb-8 serif leading-tight">
+                La tecnología no debería ser una preocupación. <br>
+                <span class="text-amber-600 italic">Debería ser una certeza.</span>
+            </h2>
+            <p class="text-zinc-300 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                Transformamos infraestructuras volátiles en ecosistemas silenciosos. Nuestra ingeniería boutique le devuelve el recurso más valioso: <span class="text-white font-medium">la paz mental para liderar.</span>
+            </p>
+        </section>
+
+        <!-- Cloud Logos Section -->
+        <section class="px-12 pb-16">
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-40 grayscale hover:opacity-80 transition-opacity duration-500">
+                <!-- AWS -->
+                <div class="cloud-logo flex flex-col items-center gap-2">
+                    <svg width="40" height="24" viewBox="0 0 24 15" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.5 0C8.4 0 5.8 1.4 4 3.6C3.2 2.8 2.1 2.3 1 2.3C0.4 2.3 0 2.7 0 3.3C0 3.9 0.4 4.3 1 4.3C1.6 4.3 2 4.7 2 5.3V10.3C2 10.9 1.6 11.3 1 11.3C0.4 11.3 0 11.7 0 12.3C0 12.9 0.4 13.3 1 13.3C2.1 13.3 3.2 12.8 4 12V13.3C4 13.9 4.4 14.3 5 14.3H6C6.6 14.3 7 13.9 7 13.3V11.3C7 10.7 6.6 10.3 6 10.3H5V10C6.6 8.4 8.9 7.3 11.5 7.3C14.1 7.3 16.4 8.4 18 10V10.3H17C16.4 10.3 16 10.7 16 11.3V13.3C16 13.9 16.4 14.3 17 14.3H18C18.6 14.3 19 13.9 19 13.3V12C19.8 12.8 20.9 13.3 22 13.3C22.6 13.3 23 12.9 23 12.3C23 11.7 22.6 11.3 22 11.3C21.4 11.3 21 10.9 21 10.3V5.3C21 4.7 21.4 4.3 22 4.3C22.6 4.3 23 3.9 23 3.3C23 2.7 22.6 2.3 22 2.3C20.9 2.3 19.8 2.8 19 3.6C17.2 1.4 14.6 0 11.5 0ZM11.5 2.3C13.2 2.3 14.7 3 15.8 4.1C14.6 5.2 13.1 5.9 11.5 5.9C9.9 5.9 8.4 5.2 7.2 4.1C8.3 3 9.8 2.3 11.5 2.3Z"/>
+                    </svg>
+                    <span class="text-[8px] mono tracking-[0.3em] font-bold uppercase">AWS Expert</span>
+                </div>
+                <!-- Azure -->
+                <div class="cloud-logo flex flex-col items-center gap-2">
+                    <svg width="32" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.5 21L10 16L12.5 19L19.5 5H14.5L12 11L8 3H2L5.5 21Z"/>
+                    </svg>
+                    <span class="text-[8px] mono tracking-[0.3em] font-bold uppercase">Azure Solutions</span>
+                </div>
+                <!-- Huawei Cloud -->
+                <div class="cloud-logo flex flex-col items-center gap-2">
+                    <svg width="32" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8 S16.41,20,12,20z M12,6l-1.41,1.41L13.17,10H7v2h6.17l-2.58,2.59L12,16l5-5L12,6z"/>
+                    </svg>
+                    <span class="text-[8px] mono tracking-[0.3em] font-bold uppercase">Huawei Cloud</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- IA Smart Tool Section -->
+        <section class="p-8 md:p-16 bg-gradient-to-b from-black/50 to-transparent no-print border-y border-white/5 relative">
+            <div class="max-w-2xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-3">
+                        <span class="text-amber-600 text-sm">✦</span>
+                        <h3 class="text-white font-bold uppercase tracking-[0.2em] text-[10px] mono">Asistente de Serenidad Inteligente</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-[9px] mono text-zinc-500 uppercase tracking-widest">Active</span>
+                    </div>
+                </div>
+                
+                <div class="ai-card rounded-2xl p-8 relative overflow-hidden">
+                    <p class="text-zinc-300 text-[13px] mb-6 leading-relaxed font-semibold">
+                        Describa un problema técnico o un riesgo que afecte su operación actual. Analizaremos su nivel de Gravedad Operativa.
+                    </p>
+                    <div class="relative">
+                        <textarea id="ai-input" 
+                                  class="w-full bg-black/60 border border-zinc-800 rounded-xl p-5 text-[15px] text-zinc-100 focus:outline-none focus:border-amber-600/40 transition resize-none h-32 placeholder-zinc-700 font-medium"
+                                  placeholder="Ej: Nuestra base de datos colapsa durante los eventos de alto tráfico..."></textarea>
+                        <button id="ai-btn" 
+                                onclick="consultSerenity()"
+                                class="absolute bottom-4 right-4 bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-black py-3 px-6 rounded-lg transition-all flex items-center gap-2 uppercase tracking-widest">
+                            ✨ EVALUAR
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ai-response-container" class="hidden mt-8 animate-in fade-in slide-in-from-top-4 duration-500">
+                    <div class="bg-amber-600/[0.05] border border-amber-600/20 p-8 rounded-2xl">
+                        <div class="flex items-center gap-3 mb-4 border-b border-amber-600/10 pb-3">
+                            <span class="text-[10px] font-black uppercase tracking-[0.3em] text-amber-500 mono">Diagnóstico de Autoridad</span>
+                        </div>
+                        <!-- Texto de respuesta corregido para máxima legibilidad -->
+                        <div id="ai-response-text" class="text-zinc-100 text-[16px] leading-relaxed font-normal"></div>
+                    </div>
+                </div>
+                
+                <div id="ai-loader" class="hidden text-center p-12">
+                    <div class="inline-block w-5 h-5 border-[2px] border-amber-600/20 border-t-amber-600 rounded-full animate-spin"></div>
+                    <p class="text-[9px] uppercase tracking-[0.4em] text-zinc-500 mt-4 mono">Procesando Diagnóstico...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilares -->
+        <section class="p-12 md:p-24">
+            <div class="grid md:grid-cols-2 gap-x-20 gap-y-16">
+                <div class="group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-amber-600 font-bold mono text-xs">01/</span>
+                        <h5 class="text-2xl text-white serif">Auditoría de Claridad</h5>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed pl-8 border-l border-white/5 group-hover:border-amber-600/30 transition-colors">Diagnóstico profundo para identificar dónde pierde paz y capital. El mapa hacia su estabilidad definitiva.</p>
+                </div>
+                <div class="group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-amber-600 font-bold mono text-xs">02/</span>
+                        <h5 class="text-2xl text-white serif">Ingeniería Autónoma</h5>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed pl-8 border-l border-white/5 group-hover:border-amber-600/30 transition-colors">Automatización de alto nivel. Sus sistemas se mantienen y actualizan sin intervención humana.</p>
+                </div>
+                <div class="group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-amber-600 font-bold mono text-xs">03/</span>
+                        <h5 class="text-2xl text-white serif">Vigilancia Invisible</h5>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed pl-8 border-l border-white/5 group-hover:border-amber-600/30 transition-colors">Observabilidad proactiva 24/7. Resolvemos las anomalías antes de que se transformen en preocupaciones.</p>
+                </div>
+                <div class="group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-amber-600 font-bold mono text-xs">04/</span>
+                        <h5 class="text-2xl text-white serif">Refinamiento FinOps</h5>
+                    </div>
+                    <p class="text-zinc-500 text-sm leading-relaxed pl-8 border-l border-white/5 group-hover:border-amber-600/30 transition-colors">Optimización del stack técnico para eliminar el desperdicio. Su ahorro financia nuestra consultoría.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner de Cierre -->
+        <section class="p-16 bg-white/[0.01] border-t border-white/5 text-center">
+            <p class="text-lg text-zinc-400 italic font-light max-w-2xl mx-auto leading-relaxed">
+                "Nuestro modelo <span class="text-white font-medium italic font-sans">Self-Funding</span> asegura que la eficiencia recuperada en su nube cubra íntegramente la inversión en nuestro servicio."
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="p-12 md:p-20 flex flex-col md:flex-row justify-between items-end gap-12">
+            <div class="text-left">
+                <h4 class="text-4xl text-white mb-8 serif italic font-light">Inicie la transición.</h4>
+                <div class="space-y-4 mono text-[11px] tracking-widest text-zinc-500">
+                    <p><span class="text-amber-600 font-bold">DIR_</span> claudio@aeriscloud.cl</p>
+                    <p><span class="text-amber-600 font-bold">WEB_</span> www.aeriscloud.cl</p>
+                </div>
+            </div>
+            
+            <div class="text-right">
+                <p class="text-[9px] uppercase tracking-[0.5em] text-zinc-600 mb-3 mono">Chief Architect & Founder</p>
+                <p class="text-3xl serif italic text-amber-600">Claudio Gonzalez Gaete</p>
+                <div class="mt-6 flex justify-end gap-3">
+                    <div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-zinc-900"></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-12 text-center pb-20 no-print">
+        <p class="text-[9px] uppercase tracking-[0.8em] text-zinc-700 font-bold">AERISCLOUD // HIGH-END CLOUD ARCHITECTURE // 2026</p>
+    </div>
+
+    <script>
+        async function consultSerenity() {
+            const apiKey = "";
+            const input = document.getElementById('ai-input').value;
+            const responseContainer = document.getElementById('ai-response-container');
+            const responseText = document.getElementById('ai-response-text');
+            const loader = document.getElementById('ai-loader');
+            const btn = document.getElementById('ai-btn');
+
+            if (!input.trim()) return;
+
+            loader.classList.remove('hidden');
+            responseContainer.classList.add('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-30');
+
+            const systemPrompt = `Eres el asistente inteligente de AerisCloud. Tu tono es "Autoridad Serena".
+            Analiza el problema del usuario.
+            1. Identifica riesgos de "Gravedad Cero".
+            2. Explica cómo la "Gravedad Operativa" ancla el negocio.
+            3. Invita a agendar un AERIS Assessment con Claudio Gonzalez Gaete.
+            Respuesta corta (máx 4 líneas). No uses cursivas. Usa fuentes Sans-Serif. 
+            Resalta con negritas conceptos clave como **Gravedad Cero** y **Gravedad Operativa**.`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: input }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "No se pudo generar el diagnóstico.";
+                
+                // Formatear negritas y asegurar que se vea nítido
+                responseText.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+                
+                loader.classList.add('hidden');
+                responseContainer.classList.remove('hidden');
+            } catch (error) {
+                responseText.innerText = "Error en la conexión. Contacte a Claudio directamente.";
+                loader.classList.add('hidden');
+                responseContainer.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-30');
+            }
+        }
+    </script>
+</body>
+</html>
